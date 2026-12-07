@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USGS dataretrieval Python Package Surface-Water get_field_measurements() Examples &mdash; dataretrieval 0.1.dev1+g2c7311c93 documentation</title>
+  <title>USGS dataretrieval Python Package Surface-Water get_field_measurements() Examples &mdash; dataretrieval 0.1.dev1+g664b7344b documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=0ddb6373"></script>
+      <script src="../_static/documentation_options.js?v=380f497f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -71,7 +71,8 @@
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_Statistics_Examples.html">USGS dataretrieval Python Package Statistics Examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_UnitValues_Examples.html">USGS dataretrieval Python Package <code class="docutils literal notranslate"><span class="pre">get_continuous()</span></code> Examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_Samples_Examples.html">USGS dataretrieval Python Package <code class="docutils literal notranslate"><span class="pre">get_samples()</span></code> Examples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="USGS_NWIS_WaterUse_Examples.html">USGS dataretrieval Python Package Water Use Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="USGS_NLDI_Examples.html">USGS dataretrieval Python Package NLDI Data Access Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="USGS_NWDC_WaterUse_Examples.html">USGS dataretrieval Python Package Water-Use Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#using-dataretrieval-to-obtain-nation-trends-in-peak-annual-streamflow">Using <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> to obtain nation trends in peak annual streamflow</a></li>
@@ -128,16 +129,16 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g2c7311c93)
-Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (0.28.1)
-Requirement already satisfied: pandas&lt;4.0.0,&gt;=2.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.1)
+Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g664b7344b)
+Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (0.29.0)
+Requirement already satisfied: pandas&lt;4.0.0,&gt;=2.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.2)
 Requirement already satisfied: anyio&gt;=4.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (4.16.0)
 Requirement already satisfied: numpy&gt;=2.0.2 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2.5.5)
 Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (4.0.0)
-Requirement already satisfied: idna&gt;=2.8 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (3.20)
+Requirement already satisfied: idna&gt;=2.8 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (3.21)
 Requirement already satisfied: typing_extensions&gt;=4.16.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (4.16.0)
 Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2026.6)
-Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (2026.10.23)
+Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (2026.11.20)
 Requirement already satisfied: httpcore==1.* in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (1.0.9)
 Requirement already satisfied: h11&gt;=0.16 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpcore==1.*-&gt;httpx-&gt;dataretrieval) (0.16.0)
 </pre></div></div>
@@ -180,7 +181,7 @@ accepts the following arguments (all optional):</p>
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-Retrieving: field-measurements · 1 page · 2,121 rows
+Retrieving: field-measurements · 1 page · 2,125 rows
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -188,7 +189,7 @@ Retrieving: field-measurements · 1 page · 2,121 rows
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Retrieved 2121 data values.
+Retrieved 2125 data values.
 </pre></div></div>
 </div>
 </section>
@@ -265,7 +266,7 @@ Retrieved 2121 data values.
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Excellent</td>
       <td>1951</td>
@@ -273,7 +274,7 @@ Retrieved 2121 data values.
       <td>6</td>
       <td>16:40:00+00:00</td>
       <td>None</td>
-      <td>58fcb758-4232-4869-8071-5628462805a8</td>
+      <td>3c2fc0b9-99a7-422a-a082-120fae6d1ef5</td>
     </tr>
     <tr>
       <th>1</th>
@@ -289,7 +290,7 @@ Retrieved 2121 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Excellent</td>
       <td>1951</td>
@@ -297,34 +298,10 @@ Retrieved 2121 data values.
       <td>6</td>
       <td>16:40:00+00:00</td>
       <td>None</td>
-      <td>e5f0c603-7fc6-4e1a-a076-7f01c3a2c883</td>
+      <td>9a3a2699-454a-4919-8768-7592c01eac93</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>4cd21977-d55d-efa9-e053-0100007fcc60</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>0.88</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Unspecified</td>
-      <td>1951</td>
-      <td>12</td>
-      <td>13</td>
-      <td>19:10:00+00:00</td>
-      <td>None</td>
-      <td>8234d5e5-29ae-417a-bc54-45acca5a89bd</td>
-    </tr>
-    <tr>
-      <th>3</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
       <td>Discharge</td>
@@ -337,7 +314,7 @@ Retrieved 2121 data values.
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Unspecified</td>
       <td>1951</td>
@@ -345,7 +322,31 @@ Retrieved 2121 data values.
       <td>13</td>
       <td>19:10:00+00:00</td>
       <td>None</td>
-      <td>a03d2c5c-f98a-42ab-b487-b95bfcb36609</td>
+      <td>257ffb03-da83-4b91-ae09-eb92935bc7b8</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>4cd21977-d55d-efa9-e053-0100007fcc60</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>0.88</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Unspecified</td>
+      <td>1951</td>
+      <td>12</td>
+      <td>13</td>
+      <td>19:10:00+00:00</td>
+      <td>None</td>
+      <td>a94da8bc-9b96-46b8-a0af-f5b6505c6e28</td>
     </tr>
     <tr>
       <th>4</th>
@@ -361,7 +362,7 @@ Retrieved 2121 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Good</td>
       <td>1952</td>
@@ -369,7 +370,7 @@ Retrieved 2121 data values.
       <td>23</td>
       <td>17:25:00+00:00</td>
       <td>None</td>
-      <td>c022e050-a8b9-48de-b62d-ae0f3d3df130</td>
+      <td>871d8b13-5475-4a87-9a03-a698f620e46d</td>
     </tr>
     <tr>
       <th>...</th>
@@ -396,55 +397,7 @@ Retrieved 2121 data values.
       <td>...</td>
     </tr>
     <tr>
-      <th>2116</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
-      <td>ReferencePrimary</td>
-      <td>6caa9af4-cc49-4968-9f1e-601b1c861fb7</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Gage height, electric tape</td>
-      <td>2.41</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>NaN</td>
-      <td>2026</td>
-      <td>9</td>
-      <td>8</td>
-      <td>23:05:00+00:00</td>
-      <td>None</td>
-      <td>c15bb7bf-c931-47b0-81bb-6c290b6e096a</td>
-    </tr>
-    <tr>
-      <th>2117</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>81ec542f-e280-4f87-b882-b9e2ddaa44ab</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>2.60</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Fair</td>
-      <td>2026</td>
-      <td>10</td>
-      <td>14</td>
-      <td>21:49:11+00:00</td>
-      <td>None</td>
-      <td>353a4128-b2a3-4cda-a9c8-a290166e71d5</td>
-    </tr>
-    <tr>
-      <th>2118</th>
+      <th>2120</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -457,7 +410,7 @@ Retrieved 2121 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2026</td>
@@ -465,59 +418,107 @@ Retrieved 2121 data values.
       <td>14</td>
       <td>22:15:00+00:00</td>
       <td>None</td>
-      <td>50ac8dd8-b708-4d0c-a1af-cc215a48871a</td>
+      <td>f2d20de7-2773-4fa9-be93-113340ef5003</td>
     </tr>
     <tr>
-      <th>2119</th>
+      <th>2121</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>663d1727-a8d4-4189-8273-27c68471fe10</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>2.54</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Poor</td>
+      <td>2026</td>
+      <td>11</td>
+      <td>24</td>
+      <td>23:56:23+00:00</td>
+      <td>None</td>
+      <td>5a47ae5a-4754-4fb0-8fc5-cafaf52173e6</td>
+    </tr>
+    <tr>
+      <th>2122</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
-      <td>81ec542f-e280-4f87-b882-b9e2ddaa44ab</td>
+      <td>663d1727-a8d4-4189-8273-27c68471fe10</td>
       <td>00065</td>
       <td>USGS-10109000</td>
       <td>Z</td>
       <td>Gage height, electric tape</td>
-      <td>2.60</td>
+      <td>2.54</td>
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2026</td>
-      <td>10</td>
-      <td>14</td>
-      <td>21:15:00+00:00</td>
+      <td>11</td>
+      <td>24</td>
+      <td>23:17:00+00:00</td>
       <td>None</td>
-      <td>73654d49-e498-489e-82c3-99a240a12751</td>
+      <td>a3e2a916-c60d-4dcd-bb3a-5616736d5a7f</td>
     </tr>
     <tr>
-      <th>2120</th>
+      <th>2123</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
       <td>Discharge</td>
-      <td>81ec542f-e280-4f87-b882-b9e2ddaa44ab</td>
+      <td>663d1727-a8d4-4189-8273-27c68471fe10</td>
       <td>00060</td>
       <td>USGS-10109000</td>
       <td>Z</td>
-      <td>Acoustic Doppler Current Profiler</td>
-      <td>97.00</td>
+      <td>Mid-section</td>
+      <td>88.90</td>
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
-      <td>Fair</td>
+      <td>Poor</td>
       <td>2026</td>
-      <td>10</td>
-      <td>14</td>
-      <td>21:49:11+00:00</td>
+      <td>11</td>
+      <td>24</td>
+      <td>23:56:23+00:00</td>
       <td>None</td>
-      <td>c8d185e6-1f84-4be0-b4db-2d23953eeca6</td>
+      <td>eb21e42a-21ac-45c1-ab55-38813a86d474</td>
+    </tr>
+    <tr>
+      <th>2124</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
+      <td>ReferencePrimary</td>
+      <td>663d1727-a8d4-4189-8273-27c68471fe10</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Gage height, electric tape</td>
+      <td>2.54</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>NaN</td>
+      <td>2026</td>
+      <td>11</td>
+      <td>25</td>
+      <td>00:15:00+00:00</td>
+      <td>None</td>
+      <td>98a72527-6409-41b4-a1aa-4b0798ab8530</td>
     </tr>
   </tbody>
 </table>
-<p>2121 rows × 24 columns</p>
+<p>2125 rows × 24 columns</p>
 </div></div>
 </div>
 <p>Show the data types of the columns in the resulting data frame.</p>
@@ -659,30 +660,6 @@ Retrieved 36 data values.
     <tr>
       <th>0</th>
       <td>POINT (-111.78398 41.74355)</td>
-      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
-      <td>ReferencePrimary</td>
-      <td>80a47f55-5d75-9c33-e053-0100007fa04d</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Gage height, electric tape</td>
-      <td>2.40</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>NaN</td>
-      <td>2019</td>
-      <td>1</td>
-      <td>29</td>
-      <td>19:24:00+00:00</td>
-      <td>None</td>
-      <td>113743b5-cfa7-4c34-9268-16037ed9c7d2</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>POINT (-111.78398 41.74355)</td>
       <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
       <td>MeanGageHeight</td>
       <td>80a47f55-5d75-9c33-e053-0100007fa04d</td>
@@ -694,7 +671,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Good</td>
       <td>2019</td>
@@ -702,10 +679,10 @@ Retrieved 36 data values.
       <td>29</td>
       <td>19:57:30+00:00</td>
       <td>None</td>
-      <td>3e3c6da4-c901-4879-899d-df9f04081751</td>
+      <td>66f890df-ad1d-47f7-a3f5-c818a5fb77bd</td>
     </tr>
     <tr>
-      <th>2</th>
+      <th>1</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -718,7 +695,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
@@ -726,10 +703,10 @@ Retrieved 36 data values.
       <td>29</td>
       <td>20:25:00+00:00</td>
       <td>None</td>
-      <td>4c136f0e-9b50-4311-8534-aa077950b4a7</td>
+      <td>81dc2400-d946-4565-a976-68ce7b5287c8</td>
     </tr>
     <tr>
-      <th>3</th>
+      <th>2</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
       <td>Discharge</td>
@@ -742,7 +719,7 @@ Retrieved 36 data values.
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Good</td>
       <td>2019</td>
@@ -750,106 +727,34 @@ Retrieved 36 data values.
       <td>29</td>
       <td>19:57:30+00:00</td>
       <td>None</td>
-      <td>5be0c263-afd9-4f33-8407-ec3d00b92341</td>
+      <td>9f348ce3-3c21-46f6-a4f7-8607bc25d222</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
+      <td>ReferencePrimary</td>
+      <td>80a47f55-5d75-9c33-e053-0100007fa04d</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Gage height, electric tape</td>
+      <td>2.40</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>NaN</td>
+      <td>2019</td>
+      <td>1</td>
+      <td>29</td>
+      <td>19:24:00+00:00</td>
+      <td>None</td>
+      <td>ffe9c708-8606-42e8-8430-70387f7e94e5</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
-      <td>ReferencePrimary</td>
-      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Gage height, electric tape</td>
-      <td>2.45</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>NaN</td>
-      <td>2019</td>
-      <td>3</td>
-      <td>11</td>
-      <td>18:53:00+00:00</td>
-      <td>None</td>
-      <td>2f883a63-9a7a-4ced-a574-ca214af78920</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>2.46</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>3</td>
-      <td>11</td>
-      <td>19:29:30+00:00</td>
-      <td>None</td>
-      <td>78544191-f015-448d-8d29-f431c818274f</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
-      <td>ReferencePrimary</td>
-      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Gage height, electric tape</td>
-      <td>2.48</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>NaN</td>
-      <td>2019</td>
-      <td>3</td>
-      <td>11</td>
-      <td>18:14:00+00:00</td>
-      <td>None</td>
-      <td>c7f699b2-b3e7-4a70-bca5-d7121a2ad128</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
-      <td>Discharge</td>
-      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
-      <td>00060</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Mid-section</td>
-      <td>94.20</td>
-      <td>ft^3/s</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>3</td>
-      <td>11</td>
-      <td>19:29:30+00:00</td>
-      <td>None</td>
-      <td>c9e0b116-faae-4202-bb74-cb25f878285e</td>
-    </tr>
-    <tr>
-      <th>8</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -862,7 +767,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
@@ -870,7 +775,103 @@ Retrieved 36 data values.
       <td>11</td>
       <td>19:57:00+00:00</td>
       <td>None</td>
-      <td>d4b3b070-61c4-4ed8-a3f8-8cd2606b88d4</td>
+      <td>49a57a96-636f-4b0a-b4f5-f94d29402f75</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
+      <td>ReferencePrimary</td>
+      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Gage height, electric tape</td>
+      <td>2.48</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>NaN</td>
+      <td>2019</td>
+      <td>3</td>
+      <td>11</td>
+      <td>18:14:00+00:00</td>
+      <td>None</td>
+      <td>772f481e-379f-4116-9f7b-640a252b78a7</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
+      <td>ReferencePrimary</td>
+      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Gage height, electric tape</td>
+      <td>2.45</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>NaN</td>
+      <td>2019</td>
+      <td>3</td>
+      <td>11</td>
+      <td>18:53:00+00:00</td>
+      <td>None</td>
+      <td>7769cc6c-f811-4acd-99bd-90c29fe05d23</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>2.46</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>3</td>
+      <td>11</td>
+      <td>19:29:30+00:00</td>
+      <td>None</td>
+      <td>82eecf74-ce6e-443e-8d9b-dec60a78c79d</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
+      <td>Discharge</td>
+      <td>83ebd5c5-373c-5a52-e053-0100007f5e38</td>
+      <td>00060</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Mid-section</td>
+      <td>94.20</td>
+      <td>ft^3/s</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>3</td>
+      <td>11</td>
+      <td>19:29:30+00:00</td>
+      <td>None</td>
+      <td>c61d9dad-d92d-4c0a-93ae-f62d90464ce7</td>
     </tr>
     <tr>
       <th>9</th>
@@ -886,42 +887,18 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
       <td>4</td>
       <td>23</td>
-      <td>22:03:00+00:00</td>
+      <td>20:55:00+00:00</td>
       <td>None</td>
-      <td>4d80dc63-2241-45aa-a4d6-2ba6f48434dd</td>
+      <td>01cab498-67ba-4ff2-9663-4ec34fe68cc4</td>
     </tr>
     <tr>
       <th>10</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
-      <td>Discharge</td>
-      <td>873f3a85-f698-41b8-e053-0100007fc351</td>
-      <td>00060</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Acoustic Doppler Current Profiler</td>
-      <td>337.00</td>
-      <td>ft^3/s</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>4</td>
-      <td>23</td>
-      <td>21:39:16+00:00</td>
-      <td>None</td>
-      <td>abbf3aa2-fd93-4ac0-accf-81a5a58c3315</td>
-    </tr>
-    <tr>
-      <th>11</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -934,15 +911,39 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
       <td>4</td>
       <td>23</td>
-      <td>20:55:00+00:00</td>
+      <td>22:03:00+00:00</td>
       <td>None</td>
-      <td>b4af0d23-db0d-472c-ac99-9d91b782fe2e</td>
+      <td>29af4598-be6e-46ae-826d-1064ccd33099</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
+      <td>Discharge</td>
+      <td>873f3a85-f698-41b8-e053-0100007fc351</td>
+      <td>00060</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Acoustic Doppler Current Profiler</td>
+      <td>337.00</td>
+      <td>ft^3/s</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>4</td>
+      <td>23</td>
+      <td>21:39:16+00:00</td>
+      <td>None</td>
+      <td>37a627bf-e1f4-419e-9a95-89e9d1ceb385</td>
     </tr>
     <tr>
       <th>12</th>
@@ -958,7 +959,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Good</td>
       <td>2019</td>
@@ -966,7 +967,7 @@ Retrieved 36 data values.
       <td>23</td>
       <td>21:39:16+00:00</td>
       <td>None</td>
-      <td>da223bf1-2be7-4af1-8781-a30affc8d6db</td>
+      <td>5b3fd309-6bf8-4ec1-be75-5cad6baf11ac</td>
     </tr>
     <tr>
       <th>13</th>
@@ -982,7 +983,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
@@ -990,34 +991,10 @@ Retrieved 36 data values.
       <td>12</td>
       <td>12:28:00+00:00</td>
       <td>None</td>
-      <td>955a5b5c-345b-4125-9b59-c6b26808cf33</td>
+      <td>9860bdf3-9739-442c-a4b8-6b32ade92171</td>
     </tr>
     <tr>
       <th>14</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>8b3913bf-9253-4f4f-e053-0100007f3ec4</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>4.09</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>6</td>
-      <td>12</td>
-      <td>14:02:56+00:00</td>
-      <td>None</td>
-      <td>c25758e3-9b6f-456c-8988-cf9126c12607</td>
-    </tr>
-    <tr>
-      <th>15</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
       <td>Discharge</td>
@@ -1030,7 +1007,7 @@ Retrieved 36 data values.
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Good</td>
       <td>2019</td>
@@ -1038,7 +1015,31 @@ Retrieved 36 data values.
       <td>12</td>
       <td>14:02:56+00:00</td>
       <td>None</td>
-      <td>ecce927a-0746-4252-8e69-d221534c343d</td>
+      <td>bcc2130a-06c3-42fd-9c46-ceb57127f615</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>8b3913bf-9253-4f4f-e053-0100007f3ec4</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>4.09</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>6</td>
+      <td>12</td>
+      <td>14:02:56+00:00</td>
+      <td>None</td>
+      <td>d617ecc9-f172-4bc2-93d3-22251989d667</td>
     </tr>
     <tr>
       <th>16</th>
@@ -1054,7 +1055,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
@@ -1062,7 +1063,7 @@ Retrieved 36 data values.
       <td>12</td>
       <td>14:53:00+00:00</td>
       <td>None</td>
-      <td>ed41e5a2-b58b-477a-8da8-5bf474698dd4</td>
+      <td>db5d5e0b-23a9-4b48-80e4-819325686e00</td>
     </tr>
     <tr>
       <th>17</th>
@@ -1074,19 +1075,19 @@ Retrieved 36 data values.
       <td>USGS-10109000</td>
       <td>Z</td>
       <td>Mid-section</td>
-      <td>162.00</td>
+      <td>167.00</td>
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Vegetation - Light</td>
       <td>Good</td>
       <td>2019</td>
       <td>7</td>
       <td>30</td>
-      <td>18:06:00+00:00</td>
+      <td>17:57:17+00:00</td>
       <td>None</td>
-      <td>3929eef9-84d5-4032-a1e1-10858b9590ee</td>
+      <td>1047ea79-22e5-4624-96fa-209aee1358c4</td>
     </tr>
     <tr>
       <th>18</th>
@@ -1102,42 +1103,18 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Vegetation - Light</td>
       <td>NaN</td>
       <td>2019</td>
       <td>7</td>
       <td>30</td>
-      <td>18:30:00+00:00</td>
+      <td>17:16:00+00:00</td>
       <td>None</td>
-      <td>3f5e0d5c-0a71-4c3b-8c6a-67054203d532</td>
+      <td>1f00d828-8289-417b-968b-0e3927905d68</td>
     </tr>
     <tr>
       <th>19</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>8ef1af85-190d-3d4c-e053-0100007f711a</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>2.84</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Vegetation - Light</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>7</td>
-      <td>30</td>
-      <td>18:06:00+00:00</td>
-      <td>None</td>
-      <td>5ceed4fd-21e4-4c5f-a220-f98c8bb0ae7f</td>
-    </tr>
-    <tr>
-      <th>20</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -1150,18 +1127,18 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Vegetation - Light</td>
       <td>NaN</td>
       <td>2019</td>
       <td>7</td>
       <td>30</td>
-      <td>17:16:00+00:00</td>
+      <td>18:30:00+00:00</td>
       <td>None</td>
-      <td>5db2663c-6506-4b56-b6dd-637e79055877</td>
+      <td>24a061bb-4814-4603-8f3f-80120c50679b</td>
     </tr>
     <tr>
-      <th>21</th>
+      <th>20</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
       <td>Discharge</td>
@@ -1170,19 +1147,43 @@ Retrieved 36 data values.
       <td>USGS-10109000</td>
       <td>Z</td>
       <td>Mid-section</td>
-      <td>167.00</td>
+      <td>162.00</td>
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Vegetation - Light</td>
       <td>Good</td>
       <td>2019</td>
       <td>7</td>
       <td>30</td>
-      <td>17:57:17+00:00</td>
+      <td>18:06:00+00:00</td>
       <td>None</td>
-      <td>e22ab98b-2d97-42de-b978-a82b9f6cb012</td>
+      <td>4425c56a-3cd9-4246-ad31-c911c43dd9eb</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>8ef1af85-190d-3d4c-e053-0100007f711a</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>2.84</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Vegetation - Light</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>7</td>
+      <td>30</td>
+      <td>18:06:00+00:00</td>
+      <td>None</td>
+      <td>8fe71d4a-3eff-42ef-ba7d-a5e637468f1f</td>
     </tr>
     <tr>
       <th>22</th>
@@ -1198,7 +1199,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Vegetation - Light</td>
       <td>Good</td>
       <td>2019</td>
@@ -1206,82 +1207,10 @@ Retrieved 36 data values.
       <td>30</td>
       <td>17:57:17+00:00</td>
       <td>None</td>
-      <td>eb238623-2d43-4d65-9495-18a81ba796cc</td>
+      <td>c7738510-963d-40de-9a26-de6fa0643f04</td>
     </tr>
     <tr>
       <th>23</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
-      <td>ReferencePrimary</td>
-      <td>92d627a0-a0f4-3689-e053-0100007f10f2</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Gage height, electric tape</td>
-      <td>2.67</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Vegetation - Light</td>
-      <td>NaN</td>
-      <td>2019</td>
-      <td>9</td>
-      <td>16</td>
-      <td>17:33:00+00:00</td>
-      <td>None</td>
-      <td>20541ce6-8906-4bac-90f5-57ec7d89d5a9</td>
-    </tr>
-    <tr>
-      <th>24</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
-      <td>Discharge</td>
-      <td>92d627a0-a0f4-3689-e053-0100007f10f2</td>
-      <td>00060</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Mid-section</td>
-      <td>126.00</td>
-      <td>ft^3/s</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Vegetation - Light</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>9</td>
-      <td>16</td>
-      <td>16:59:19+00:00</td>
-      <td>None</td>
-      <td>9304d0f4-2e54-4425-978b-688b2d0949f1</td>
-    </tr>
-    <tr>
-      <th>25</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>92d627a0-a0f4-3689-e053-0100007f10f2</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>2.64</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Vegetation - Light</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>9</td>
-      <td>16</td>
-      <td>16:59:19+00:00</td>
-      <td>None</td>
-      <td>c14adc96-c6e3-4548-a816-91419b983d5a</td>
-    </tr>
-    <tr>
-      <th>26</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -1294,7 +1223,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Vegetation - Light</td>
       <td>NaN</td>
       <td>2019</td>
@@ -1302,34 +1231,82 @@ Retrieved 36 data values.
       <td>16</td>
       <td>16:04:00+00:00</td>
       <td>None</td>
-      <td>cad60ab6-a273-4ea6-b1f6-29211659eb85</td>
+      <td>16108b88-7664-4e1e-9815-374f4b633c70</td>
     </tr>
     <tr>
-      <th>27</th>
+      <th>24</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>92d627a0-a0f4-3689-e053-0100007f10f2</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>2.64</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Vegetation - Light</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>9</td>
+      <td>16</td>
+      <td>16:59:19+00:00</td>
+      <td>None</td>
+      <td>1dc94610-da58-4d9b-b326-5edf5143976c</td>
+    </tr>
+    <tr>
+      <th>25</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
       <td>Discharge</td>
-      <td>9603d708-a28c-04b1-e053-0100007f2a41</td>
+      <td>92d627a0-a0f4-3689-e053-0100007f10f2</td>
       <td>00060</td>
       <td>USGS-10109000</td>
       <td>Z</td>
       <td>Mid-section</td>
-      <td>133.00</td>
+      <td>126.00</td>
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Vegetation - Light</td>
       <td>Good</td>
       <td>2019</td>
-      <td>10</td>
-      <td>28</td>
-      <td>19:06:42+00:00</td>
+      <td>9</td>
+      <td>16</td>
+      <td>16:59:19+00:00</td>
       <td>None</td>
-      <td>24019005-2d20-423e-be04-9ce2af7fce3a</td>
+      <td>8da9af0c-c65e-4e32-9210-2ee06b52c506</td>
     </tr>
     <tr>
-      <th>28</th>
+      <th>26</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
+      <td>ReferencePrimary</td>
+      <td>92d627a0-a0f4-3689-e053-0100007f10f2</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Gage height, electric tape</td>
+      <td>2.67</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Vegetation - Light</td>
+      <td>NaN</td>
+      <td>2019</td>
+      <td>9</td>
+      <td>16</td>
+      <td>17:33:00+00:00</td>
+      <td>None</td>
+      <td>8e47cc41-1c89-4d1c-82b0-8f44c4892b21</td>
+    </tr>
+    <tr>
+      <th>27</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -1342,7 +1319,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
@@ -1350,58 +1327,10 @@ Retrieved 36 data values.
       <td>28</td>
       <td>18:46:00+00:00</td>
       <td>None</td>
-      <td>53a58fed-b242-43ca-9e4d-6596bbe41ce8</td>
+      <td>1cfedeec-3207-4aba-b0dd-5204e2ac6fa5</td>
     </tr>
     <tr>
-      <th>29</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
-      <td>ReferencePrimary</td>
-      <td>9603d708-a28c-04b1-e053-0100007f2a41</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Gage height, electric tape</td>
-      <td>2.66</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>NaN</td>
-      <td>2019</td>
-      <td>10</td>
-      <td>28</td>
-      <td>18:50:00+00:00</td>
-      <td>None</td>
-      <td>6a9f553c-479f-43b5-ade5-b1340d52ef6a</td>
-    </tr>
-    <tr>
-      <th>30</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>9603d708-a28c-04b1-e053-0100007f2a41</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>2.64</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>10</td>
-      <td>28</td>
-      <td>19:06:42+00:00</td>
-      <td>None</td>
-      <td>8bbb2dd0-ab4a-437b-b695-49ad16a863d5</td>
-    </tr>
-    <tr>
-      <th>31</th>
+      <th>28</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -1414,7 +1343,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
@@ -1422,82 +1351,82 @@ Retrieved 36 data values.
       <td>28</td>
       <td>21:15:00+00:00</td>
       <td>None</td>
-      <td>b0b5f5e7-c00b-4234-9b1a-d9c153dbc769</td>
+      <td>52d8c8e9-df03-44df-b34b-f3acf26fcd59</td>
     </tr>
     <tr>
-      <th>32</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
-      <td>MeanGageHeight</td>
-      <td>92b3d616-e8fb-4f7f-862d-632f6ad1c26b</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>None</td>
-      <td>2.60</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>Good</td>
-      <td>2019</td>
-      <td>12</td>
-      <td>3</td>
-      <td>20:53:15+00:00</td>
-      <td>None</td>
-      <td>6710ff15-7e2e-4003-b89b-d9cf131f91f9</td>
-    </tr>
-    <tr>
-      <th>33</th>
-      <td>POINT (-111.78398 41.74355)</td>
-      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
-      <td>ReferencePrimary</td>
-      <td>92b3d616-e8fb-4f7f-862d-632f6ad1c26b</td>
-      <td>00065</td>
-      <td>USGS-10109000</td>
-      <td>Z</td>
-      <td>Gage height, wire weight gage</td>
-      <td>2.59</td>
-      <td>ft</td>
-      <td>...</td>
-      <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
-      <td>Clear</td>
-      <td>NaN</td>
-      <td>2019</td>
-      <td>12</td>
-      <td>3</td>
-      <td>20:07:00+00:00</td>
-      <td>None</td>
-      <td>6a6c3bae-1ad2-426f-b092-1caf813fafae</td>
-    </tr>
-    <tr>
-      <th>34</th>
+      <th>29</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
       <td>Discharge</td>
-      <td>92b3d616-e8fb-4f7f-862d-632f6ad1c26b</td>
+      <td>9603d708-a28c-04b1-e053-0100007f2a41</td>
       <td>00060</td>
       <td>USGS-10109000</td>
       <td>Z</td>
       <td>Mid-section</td>
-      <td>122.00</td>
+      <td>133.00</td>
       <td>ft^3/s</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>Good</td>
       <td>2019</td>
-      <td>12</td>
-      <td>3</td>
-      <td>20:53:15+00:00</td>
+      <td>10</td>
+      <td>28</td>
+      <td>19:06:42+00:00</td>
       <td>None</td>
-      <td>a78a3971-37c1-4440-881b-fa93f6dd5cc4</td>
+      <td>647ca66b-91ce-46d3-b6af-244e57c039be</td>
     </tr>
     <tr>
-      <th>35</th>
+      <th>30</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
+      <td>ReferencePrimary</td>
+      <td>9603d708-a28c-04b1-e053-0100007f2a41</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Gage height, electric tape</td>
+      <td>2.66</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>NaN</td>
+      <td>2019</td>
+      <td>10</td>
+      <td>28</td>
+      <td>18:50:00+00:00</td>
+      <td>None</td>
+      <td>6b6c1194-ffc8-4f51-824e-c00f6d1aad14</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>9603d708-a28c-04b1-e053-0100007f2a41</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>2.64</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>10</td>
+      <td>28</td>
+      <td>19:06:42+00:00</td>
+      <td>None</td>
+      <td>8a41b6f6-6805-4881-9e8e-51b486c25a53</td>
+    </tr>
+    <tr>
+      <th>32</th>
       <td>POINT (-111.78398 41.74355)</td>
       <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
       <td>ReferencePrimary</td>
@@ -1510,7 +1439,7 @@ Retrieved 36 data values.
       <td>ft</td>
       <td>...</td>
       <td>USGS</td>
-      <td>2026-10-29 17:20:18.940117+00:00</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
       <td>Clear</td>
       <td>NaN</td>
       <td>2019</td>
@@ -1518,7 +1447,79 @@ Retrieved 36 data values.
       <td>3</td>
       <td>21:17:00+00:00</td>
       <td>None</td>
-      <td>d891ad96-73de-441c-a3e1-866b958f7a12</td>
+      <td>292e7d8f-b881-498a-9b90-618bc07ff0d2</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>442c040d-8a0f-43e8-b4c7-840b2a60a89a</td>
+      <td>MeanGageHeight</td>
+      <td>92b3d616-e8fb-4f7f-862d-632f6ad1c26b</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>None</td>
+      <td>2.60</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>12</td>
+      <td>3</td>
+      <td>20:53:15+00:00</td>
+      <td>None</td>
+      <td>53baba0b-fa36-4f80-8693-f3fa465d103a</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>4fd8c8cb-2d00-4858-bf22-fa8da4dc45f7</td>
+      <td>ReferencePrimary</td>
+      <td>92b3d616-e8fb-4f7f-862d-632f6ad1c26b</td>
+      <td>00065</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Gage height, wire weight gage</td>
+      <td>2.59</td>
+      <td>ft</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>NaN</td>
+      <td>2019</td>
+      <td>12</td>
+      <td>3</td>
+      <td>20:07:00+00:00</td>
+      <td>None</td>
+      <td>b2db896a-3d31-4f60-a59e-515833a70666</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>POINT (-111.78398 41.74355)</td>
+      <td>7d5b4004-ca7e-46c5-9bde-25d5dde481c8</td>
+      <td>Discharge</td>
+      <td>92b3d616-e8fb-4f7f-862d-632f6ad1c26b</td>
+      <td>00060</td>
+      <td>USGS-10109000</td>
+      <td>Z</td>
+      <td>Mid-section</td>
+      <td>122.00</td>
+      <td>ft^3/s</td>
+      <td>...</td>
+      <td>USGS</td>
+      <td>2026-11-25 02:48:44.750833+00:00</td>
+      <td>Clear</td>
+      <td>Good</td>
+      <td>2019</td>
+      <td>12</td>
+      <td>3</td>
+      <td>20:53:15+00:00</td>
+      <td>None</td>
+      <td>c1bb2fe9-03aa-49ee-9c82-504b20b1a12e</td>
     </tr>
   </tbody>
 </table>

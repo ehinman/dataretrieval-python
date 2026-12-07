@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USGS dataretrieval Python Package get_monitoring_locations() Examples &mdash; dataretrieval 0.1.dev1+g2c7311c93 documentation</title>
+  <title>USGS dataretrieval Python Package get_monitoring_locations() Examples &mdash; dataretrieval 0.1.dev1+g664b7344b documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=0ddb6373"></script>
+      <script src="../_static/documentation_options.js?v=380f497f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -71,7 +71,8 @@
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_Statistics_Examples.html">USGS dataretrieval Python Package Statistics Examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_UnitValues_Examples.html">USGS dataretrieval Python Package <code class="docutils literal notranslate"><span class="pre">get_continuous()</span></code> Examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_Samples_Examples.html">USGS dataretrieval Python Package <code class="docutils literal notranslate"><span class="pre">get_samples()</span></code> Examples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="USGS_NWIS_WaterUse_Examples.html">USGS dataretrieval Python Package Water Use Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="USGS_NLDI_Examples.html">USGS dataretrieval Python Package NLDI Data Access Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="USGS_NWDC_WaterUse_Examples.html">USGS dataretrieval Python Package Water-Use Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#using-dataretrieval-to-obtain-nation-trends-in-peak-annual-streamflow">Using <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> to obtain nation trends in peak annual streamflow</a></li>
@@ -128,16 +129,16 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g2c7311c93)
-Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (0.28.1)
-Requirement already satisfied: pandas&lt;4.0.0,&gt;=2.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.1)
+Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g664b7344b)
+Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (0.29.0)
+Requirement already satisfied: pandas&lt;4.0.0,&gt;=2.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.2)
 Requirement already satisfied: anyio&gt;=4.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (4.16.0)
 Requirement already satisfied: numpy&gt;=2.0.2 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2.5.5)
 Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (4.0.0)
-Requirement already satisfied: idna&gt;=2.8 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (3.20)
+Requirement already satisfied: idna&gt;=2.8 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (3.21)
 Requirement already satisfied: typing_extensions&gt;=4.16.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (4.16.0)
 Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2026.6)
-Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (2026.10.23)
+Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (2026.11.20)
 Requirement already satisfied: httpcore==1.* in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (1.0.9)
 Requirement already satisfied: h11&gt;=0.16 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpcore==1.*-&gt;httpx-&gt;dataretrieval) (0.16.0)
 </pre></div></div>
@@ -766,7 +767,7 @@ geometry column present: False
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-Retrieving: monitoring-locations · 1 page · 32,844 rows
+Retrieving: monitoring-locations · 1 page · 32,846 rows
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -960,7 +961,7 @@ Retrieving: monitoring-locations · 1 page · 32,844 rows
       <td>...</td>
     </tr>
     <tr>
-      <th>32839</th>
+      <th>32841</th>
       <td>USGS-415956112532501</td>
       <td>POINT (-112.8911 41.99881)</td>
       <td>USGS</td>
@@ -984,7 +985,7 @@ Retrieving: monitoring-locations · 1 page · 32,844 rows
       <td>NaN</td>
     </tr>
     <tr>
-      <th>32840</th>
+      <th>32842</th>
       <td>USGS-415957112411001</td>
       <td>POINT (-112.68692 41.99909)</td>
       <td>USGS</td>
@@ -1008,7 +1009,7 @@ Retrieving: monitoring-locations · 1 page · 32,844 rows
       <td>NaN</td>
     </tr>
     <tr>
-      <th>32841</th>
+      <th>32843</th>
       <td>USGS-415958111242901</td>
       <td>POINT (-111.40882 41.99938)</td>
       <td>USGS</td>
@@ -1032,7 +1033,7 @@ Retrieving: monitoring-locations · 1 page · 32,844 rows
       <td>NaN</td>
     </tr>
     <tr>
-      <th>32842</th>
+      <th>32844</th>
       <td>USGS-415958112390301</td>
       <td>POINT (-112.65164 41.99936)</td>
       <td>USGS</td>
@@ -1056,7 +1057,7 @@ Retrieving: monitoring-locations · 1 page · 32,844 rows
       <td>NaN</td>
     </tr>
     <tr>
-      <th>32843</th>
+      <th>32845</th>
       <td>USGS-88101353</td>
       <td>POINT (-112.07028 40.70222)</td>
       <td>USGS</td>
@@ -1081,7 +1082,7 @@ Retrieving: monitoring-locations · 1 page · 32,844 rows
     </tr>
   </tbody>
 </table>
-<p>32844 rows × 44 columns</p>
+<p>32846 rows × 44 columns</p>
 </div></div>
 </div>
 </section>
@@ -1215,7 +1216,7 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>USGS-05114000</td>
       <td>None</td>
       <td>Specific conductance, water, unfiltered, micro...</td>
-      <td>NaN</td>
+      <td>25a0c72a84e943cbb8adf69f074e6d5e</td>
       <td>PT1H12M</td>
       <td>NaN</td>
     </tr>
@@ -1227,9 +1228,9 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>Stream level, NAVD88</td>
       <td>63160</td>
       <td>00011</td>
-      <td>2026-11-16 08:20:33.362139</td>
+      <td>2026-12-07 08:20:03.334935</td>
       <td>2022-10-01 06:00:00+00:00</td>
-      <td>2026-11-16 08:00:00+00:00</td>
+      <td>2026-12-07 08:00:00+00:00</td>
       <td>Points</td>
       <td>Instantaneous</td>
       <td>[]</td>
@@ -1296,9 +1297,9 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>Gage height</td>
       <td>00065</td>
       <td>00011</td>
-      <td>2026-11-16 08:20:18.442832</td>
+      <td>2026-12-07 08:19:50.605513</td>
       <td>2007-10-01 06:30:00+00:00</td>
-      <td>2026-11-16 08:00:00+00:00</td>
+      <td>2026-12-07 08:00:00+00:00</td>
       <td>Points</td>
       <td>Instantaneous</td>
       <td>[{'Name': 'Operational limit (maximum) Instrum...</td>
@@ -1307,7 +1308,7 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>USGS-05114000</td>
       <td>None</td>
       <td>Gage height, feet</td>
-      <td>c55141b58f0a4ebf8d55d037ae6cdea7</td>
+      <td>3d82f56f5df746cba9aed16d7029d4dc</td>
       <td>PT1H12M</td>
       <td>NaN</td>
     </tr>
@@ -1353,7 +1354,7 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>USGS-05114000</td>
       <td>None</td>
       <td>Temperature, water, degrees Celsius</td>
-      <td>NaN</td>
+      <td>713a11ad322e4c74869c70f76466745d</td>
       <td>PT1H12M</td>
       <td>NaN</td>
     </tr>
@@ -1399,7 +1400,7 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>USGS-05114000</td>
       <td>None</td>
       <td>Dissolved oxygen, water, unfiltered, milligram...</td>
-      <td>NaN</td>
+      <td>23b3114a1890490d8665d31255b8ce1e</td>
       <td>PT1H12M</td>
       <td>NaN</td>
     </tr>
@@ -1411,9 +1412,9 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>Discharge</td>
       <td>00060</td>
       <td>00011</td>
-      <td>2026-11-16 07:20:36.487413</td>
+      <td>2026-12-07 07:20:19.188157</td>
       <td>1994-10-01 06:00:00+00:00</td>
-      <td>2026-11-16 07:00:00+00:00</td>
+      <td>2026-12-07 07:00:00+00:00</td>
       <td>Points</td>
       <td>Instantaneous</td>
       <td>[{'Name': 'VERY HIGH', 'Type': 'ThresholdAbove...</td>
@@ -1503,9 +1504,9 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>Gage height</td>
       <td>00065</td>
       <td>00003</td>
-      <td>2026-11-16 19:20:43.104996</td>
+      <td>2026-12-07 14:19:29.565928</td>
       <td>2000-10-01 05:00:00+00:00</td>
-      <td>2026-11-15 06:00:00+00:00</td>
+      <td>2026-12-06 06:00:00+00:00</td>
       <td>Daily</td>
       <td>Mean</td>
       <td>[]</td>
@@ -1537,7 +1538,7 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>USGS-05114000</td>
       <td>None</td>
       <td>pH, water, unfiltered, field, standard units</td>
-      <td>NaN</td>
+      <td>12c7c42ae3d04a7eb62f53f2e2f486f0</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -1572,9 +1573,9 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>Discharge</td>
       <td>00060</td>
       <td>00003</td>
-      <td>2026-11-16 06:21:39.614306</td>
+      <td>2026-12-07 06:20:39.291609</td>
       <td>1930-03-11 06:00:00+00:00</td>
-      <td>2026-11-14 06:00:00+00:00</td>
+      <td>2026-12-05 06:00:00+00:00</td>
       <td>Daily</td>
       <td>Mean</td>
       <td>[]</td>
@@ -1606,7 +1607,7 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>USGS-05114000</td>
       <td>None</td>
       <td>pH, water, unfiltered, field, standard units</td>
-      <td>NaN</td>
+      <td>12c7c42ae3d04a7eb62f53f2e2f486f0</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -1710,7 +1711,7 @@ Retrieving: time-series-metadata · 1 page · 25 rows
       <td>Gage height</td>
       <td>00065</td>
       <td>NaN</td>
-      <td>2026-11-16 05:21:09.919315</td>
+      <td>2026-12-07 05:19:40.478567</td>
       <td>1904-01-01 06:00:00+00:00</td>
       <td>2026-03-22 05:00:00+00:00</td>
       <td>Water Year</td>

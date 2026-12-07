@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USGS dataretrieval Python Package Statistics Examples &mdash; dataretrieval 0.1.dev1+g2c7311c93 documentation</title>
+  <title>USGS dataretrieval Python Package Statistics Examples &mdash; dataretrieval 0.1.dev1+g664b7344b documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=0ddb6373"></script>
+      <script src="../_static/documentation_options.js?v=380f497f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -71,7 +71,8 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_UnitValues_Examples.html">USGS dataretrieval Python Package <code class="docutils literal notranslate"><span class="pre">get_continuous()</span></code> Examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="USGS_WaterData_Samples_Examples.html">USGS dataretrieval Python Package <code class="docutils literal notranslate"><span class="pre">get_samples()</span></code> Examples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="USGS_NWIS_WaterUse_Examples.html">USGS dataretrieval Python Package Water Use Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="USGS_NLDI_Examples.html">USGS dataretrieval Python Package NLDI Data Access Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="USGS_NWDC_WaterUse_Examples.html">USGS dataretrieval Python Package Water-Use Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#using-dataretrieval-to-obtain-nation-trends-in-peak-annual-streamflow">Using <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> to obtain nation trends in peak annual streamflow</a></li>
@@ -111,7 +112,7 @@
              
   <section id="USGS-dataretrieval-Python-Package-Statistics-Examples">
 <h1>USGS dataretrieval Python Package Statistics Examples<a class="headerlink" href="#USGS-dataretrieval-Python-Package-Statistics-Examples" title="Link to this heading"></a></h1>
-<p>This notebook provides examples of using the Python dataretrieval package to retrieve summary statistics for observed variables at a United States Geological Survey (USGS) monitoring location using the <strong>USGS Water Data API</strong> via the <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> module. The <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> module is the recommended way to access USGS water data and replaces the deprecated <code class="docutils literal notranslate"><span class="pre">nwis</span></code> module.</p>
+<p>This notebook provides examples of using the Python dataretrieval package to retrieve summary statistics for observed variables at a United States Geological Survey (USGS) monitoring location using the <strong>USGS Water Data API</strong> via the <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> module.</p>
 <p>Two statistics functions are demonstrated:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">get_stats_date_range()</span></code> — monthly, calendar-year, and water-year summaries (the “observationIntervals” service).</p></li>
@@ -133,16 +134,16 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g2c7311c93)
-Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (0.28.1)
-Requirement already satisfied: pandas&lt;4.0.0,&gt;=2.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.1)
+Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g664b7344b)
+Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (0.29.0)
+Requirement already satisfied: pandas&lt;4.0.0,&gt;=2.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.2)
 Requirement already satisfied: anyio&gt;=4.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (4.16.0)
 Requirement already satisfied: numpy&gt;=2.0.2 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2.5.5)
 Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (4.0.0)
-Requirement already satisfied: idna&gt;=2.8 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (3.20)
+Requirement already satisfied: idna&gt;=2.8 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (3.21)
 Requirement already satisfied: typing_extensions&gt;=4.16.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (4.16.0)
 Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2026.6)
-Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (2026.10.23)
+Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (2026.11.20)
 Requirement already satisfied: httpcore==1.* in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (1.0.9)
 Requirement already satisfied: h11&gt;=0.16 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpcore==1.*-&gt;httpx-&gt;dataretrieval) (0.16.0)
 </pre></div></div>
@@ -283,7 +284,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>30</td>
       <td>approved</td>
-      <td>30eb30d0-c252-4601-a702-1e053e387200</td>
+      <td>64d51d1b-9d02-41e2-84c2-1a45ce4fc341</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -307,7 +308,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>31</td>
       <td>approved</td>
-      <td>0bfbd34c-53ed-429b-bea1-facc88c3c639</td>
+      <td>cea9cb69-4153-4c4c-9ba0-23b23fc14519</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -331,7 +332,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>31</td>
       <td>approved</td>
-      <td>533f6064-f298-4eb1-b74f-da0c09d8c525</td>
+      <td>6c2a6470-9ae3-4c9c-a6b3-aadafd342483</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -355,7 +356,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>28</td>
       <td>approved</td>
-      <td>67ee8c57-e9d0-42a9-826f-a86dbac7a377</td>
+      <td>61b5f8b7-95ad-49e1-9a4a-a4221c98dea4</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -379,7 +380,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>31</td>
       <td>approved</td>
-      <td>7d13bc10-dacc-48c5-bf41-63c13569f47c</td>
+      <td>e2bfe030-8e66-40e5-810a-8200df7a0fa8</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -427,7 +428,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>365</td>
       <td>approved</td>
-      <td>a579a7a4-b5bc-45ce-a754-9d784d05dffe</td>
+      <td>a143f449-c691-49b1-8cff-46dacc393472</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -451,7 +452,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>365</td>
       <td>approved</td>
-      <td>ef755db3-4cb0-44ec-9192-1a2f85708608</td>
+      <td>7498963b-61c8-464d-8e98-1e0493ea7eef</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -475,7 +476,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>365</td>
       <td>approved</td>
-      <td>f73ed1da-35e0-4167-9387-cab6aad5961c</td>
+      <td>3dc450d1-0b54-4038-8612-8f824c436cac</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -499,7 +500,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>365</td>
       <td>approved</td>
-      <td>5004f92c-d1f8-4c1c-9a41-ce1e73d15888</td>
+      <td>616a324b-f504-4974-b877-8f0a6e0b5d34</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -523,7 +524,7 @@ Retrieved 344 statistic values.
       <td>NaN</td>
       <td>131</td>
       <td>approved</td>
-      <td>3f636529-a609-4e82-86b0-6c0e03c0072d</td>
+      <td>5040325f-16e0-4192-9d04-8ef9bd41de72</td>
       <td>arithmetic_mean</td>
       <td>00060</td>
       <td>ft^3/s</td>
@@ -713,19 +714,19 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>US</td>
       <td>45</td>
       <td>015</td>
-      <td>2005-04-01</td>
-      <td>2005-04-30</td>
+      <td>1942-05-01</td>
+      <td>1942-05-31</td>
       <td>...</td>
       <td>NaN</td>
-      <td>30</td>
+      <td>31</td>
       <td>approved</td>
-      <td>280c7946-57f1-4263-8193-69d654e9eecc</td>
+      <td>3c26119a-8aba-40bf-bd50-b39bd29a5f6b</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>f7db6d5b53e34034bb9f995cd52b0ad0</td>
-      <td>00001</td>
-      <td>Max</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>218ab832dc5a4c4b9fb1d51efa232d15</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>1</th>
@@ -737,19 +738,19 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>US</td>
       <td>45</td>
       <td>015</td>
-      <td>2005-05-01</td>
-      <td>2005-05-31</td>
+      <td>1942-06-01</td>
+      <td>1942-06-30</td>
       <td>...</td>
       <td>NaN</td>
-      <td>31</td>
+      <td>30</td>
       <td>approved</td>
-      <td>07af980d-acea-4156-b26c-44b50cd4808f</td>
+      <td>a46bf166-4c75-47f0-be62-af16807973ff</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>f7db6d5b53e34034bb9f995cd52b0ad0</td>
-      <td>00001</td>
-      <td>Max</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>218ab832dc5a4c4b9fb1d51efa232d15</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>2</th>
@@ -761,19 +762,19 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>US</td>
       <td>45</td>
       <td>015</td>
-      <td>2005-06-01</td>
-      <td>2005-06-30</td>
+      <td>1942-07-01</td>
+      <td>1942-07-31</td>
       <td>...</td>
       <td>NaN</td>
-      <td>28</td>
+      <td>31</td>
       <td>approved</td>
-      <td>06eb6941-b505-4b7e-851d-0139b4651d0a</td>
+      <td>1461701e-b26c-4e51-a1de-eaa4d4777f46</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>f7db6d5b53e34034bb9f995cd52b0ad0</td>
-      <td>00001</td>
-      <td>Max</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>218ab832dc5a4c4b9fb1d51efa232d15</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>3</th>
@@ -785,19 +786,19 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>US</td>
       <td>45</td>
       <td>015</td>
-      <td>2005-07-01</td>
-      <td>2005-07-31</td>
+      <td>1942-08-01</td>
+      <td>1942-08-31</td>
       <td>...</td>
       <td>NaN</td>
       <td>31</td>
       <td>approved</td>
-      <td>9ef5344a-88ac-4536-8d64-471d46e99ee0</td>
+      <td>251a4e39-36aa-47c0-a996-aa30a7d4d66e</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>f7db6d5b53e34034bb9f995cd52b0ad0</td>
-      <td>00001</td>
-      <td>Max</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>218ab832dc5a4c4b9fb1d51efa232d15</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>4</th>
@@ -809,19 +810,19 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>US</td>
       <td>45</td>
       <td>015</td>
-      <td>2005-08-01</td>
-      <td>2005-08-31</td>
+      <td>1942-09-01</td>
+      <td>1942-09-30</td>
       <td>...</td>
       <td>NaN</td>
-      <td>31</td>
+      <td>30</td>
       <td>approved</td>
-      <td>bf60f1d5-17a3-4e99-8708-c347c2271f55</td>
+      <td>9bc217a2-bd27-47be-9251-a770f7199715</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>f7db6d5b53e34034bb9f995cd52b0ad0</td>
-      <td>00001</td>
-      <td>Max</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>218ab832dc5a4c4b9fb1d51efa232d15</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>...</th>
@@ -861,15 +862,15 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>2022-09-30</td>
       <td>...</td>
       <td>NaN</td>
-      <td>351</td>
+      <td>365</td>
       <td>approved</td>
-      <td>6bdfe85c-4494-4143-84ce-e30849f1e68b</td>
+      <td>a143f449-c691-49b1-8cff-46dacc393472</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>ea8d8089780f48428cff4a5ba344f1aa</td>
-      <td>00002</td>
-      <td>Min</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>dabac917c8ea4f66a163ddc9d3bb4840</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>2128</th>
@@ -885,15 +886,15 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>2023-09-30</td>
       <td>...</td>
       <td>NaN</td>
-      <td>361</td>
+      <td>365</td>
       <td>approved</td>
-      <td>c4ec6635-83cf-4d54-9fd8-caed23b96a98</td>
+      <td>7498963b-61c8-464d-8e98-1e0493ea7eef</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>ea8d8089780f48428cff4a5ba344f1aa</td>
-      <td>00002</td>
-      <td>Min</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>dabac917c8ea4f66a163ddc9d3bb4840</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>2129</th>
@@ -909,15 +910,15 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>2024-09-30</td>
       <td>...</td>
       <td>NaN</td>
-      <td>342</td>
+      <td>365</td>
       <td>approved</td>
-      <td>e533a96f-655a-4753-b960-0560b0be2d97</td>
+      <td>3dc450d1-0b54-4038-8612-8f824c436cac</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>ea8d8089780f48428cff4a5ba344f1aa</td>
-      <td>00002</td>
-      <td>Min</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>dabac917c8ea4f66a163ddc9d3bb4840</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>2130</th>
@@ -933,15 +934,15 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>2025-09-30</td>
       <td>...</td>
       <td>NaN</td>
-      <td>348</td>
+      <td>365</td>
       <td>approved</td>
-      <td>197d9815-4ecd-4b89-a01e-50e128e4dbd6</td>
+      <td>616a324b-f504-4974-b877-8f0a6e0b5d34</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>ea8d8089780f48428cff4a5ba344f1aa</td>
-      <td>00002</td>
-      <td>Min</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>dabac917c8ea4f66a163ddc9d3bb4840</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
     <tr>
       <th>2131</th>
@@ -954,18 +955,18 @@ Retrieving: observationIntervals · 1 page · 2,132 rows
       <td>12</td>
       <td>079</td>
       <td>2025-10-01</td>
-      <td>2026-05-10</td>
+      <td>2026-02-08</td>
       <td>...</td>
       <td>NaN</td>
-      <td>216</td>
+      <td>131</td>
       <td>approved</td>
-      <td>15823025-6316-43cc-a0d8-aef8f85ca0fb</td>
+      <td>5040325f-16e0-4192-9d04-8ef9bd41de72</td>
       <td>arithmetic_mean</td>
-      <td>00010</td>
-      <td>degC</td>
-      <td>ea8d8089780f48428cff4a5ba344f1aa</td>
-      <td>00002</td>
-      <td>Min</td>
+      <td>00060</td>
+      <td>ft^3/s</td>
+      <td>dabac917c8ea4f66a163ddc9d3bb4840</td>
+      <td>00003</td>
+      <td>Mean</td>
     </tr>
   </tbody>
 </table>
