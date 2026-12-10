@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dataretrieval.waterdata.samples &mdash; dataretrieval 0.1.dev1+g664b7344b documentation</title>
+  <title>dataretrieval.waterdata.samples &mdash; dataretrieval 0.1.dev1+g39ae38f3c documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=380f497f"></script>
+      <script src="../../../_static/documentation_options.js?v=917bf09d"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -75,12 +75,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for dataretrieval.waterdata.samples</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Getters for the Aquarius Samples API, and its wire-parameter policy.</span>
+<span></span><span class="sd">"""Getters for the Aquarius Samples API, and the parameter names it sends.</span>
 
 <span class="sd">Discrete water-quality results, which come from a different upstream service</span>
-<span class="sd">than the rest of Water Data -- with its own parameter spellings and its own</span>
+<span class="sd">than the rest of Water Data, with its own parameter names and its own</span>
 <span class="sd">error envelope. The translation between this package's argument names and that</span>
-<span class="sd">service's wire names is defined here, next to the getters that need it.</span>
+<span class="sd">service's parameter names is defined here, next to the getters that need it.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -91,7 +91,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">get_args</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">quote</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">httpx2</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataretrieval._csv</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_code_csv</span>
@@ -162,16 +162,15 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_samples_csv</span><span class="p">(</span>
     <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">ssl_check</span><span class="p">:</span> <span class="nb">bool</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Response</span><span class="p">]:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Response</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Issue a Samples CSV request and parse the body into a DataFrame.</span>
 
 <span class="sd">    Shared final step for the Samples getters: sends the GET with the standard</span>
 <span class="sd">    headers (including ``X-Api-Key``), raises a typed error on a non-200</span>
-<span class="sd">    (consistent with the OGC/stats path) instead of a bare</span>
-<span class="sd">    ``HTTPStatusError``, and reads the CSV. The caller wraps the response</span>
-<span class="sd">    as metadata and applies any per-getter post-step.</span>
+<span class="sd">    (consistent with the OGC/stats path), and reads the CSV. The caller wraps</span>
+<span class="sd">    the response as metadata and applies any per-getter post-step.</span>
 <span class="sd">    """</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Request: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">httpx</span><span class="o">.</span><span class="n">URL</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">copy_merge_params</span><span class="p">(</span><span class="n">params</span><span class="p">))</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Request: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">URL</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">copy_merge_params</span><span class="p">(</span><span class="n">params</span><span class="p">))</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">_get</span><span class="p">(</span>
         <span class="n">url</span><span class="p">,</span>
         <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span>
@@ -185,7 +184,7 @@
 
 
 <span class="c1"># Map the public snake_case ``get_samples`` parameters to the camelCase query</span>
-<span class="c1"># parameter names the Samples API expects on the wire. ``characteristic`` is</span>
+<span class="c1"># parameter names the Samples API expects in a request. ``characteristic`` is</span>
 <span class="c1"># already snake_case-compatible (single word) and is sent unchanged. The</span>
 <span class="c1"># remaining snake_case params are control arguments (``service``/``profile``/</span>
 <span class="c1"># ``ssl_check``) and are never sent in the request.</span>
@@ -213,7 +212,7 @@
     <span class="s2">"record_identifier_user_supplied"</span><span class="p">:</span> <span class="s2">"recordIdentifierUserSupplied"</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="c1"># Deprecated camelCase keyword names (the Samples-API spelling) accepted for</span>
+<span class="c1"># Deprecated camelCase keyword names (the Samples-API names) accepted for</span>
 <span class="c1"># backward compatibility, mapped to the new snake_case parameter names. Derived</span>
 <span class="c1"># from ``_SAMPLES_PARAM_TO_API`` so the two never drift apart.</span>
 <span class="n">_SAMPLES_LEGACY_KWARGS</span> <span class="o">=</span> <span class="p">{</span>
@@ -268,7 +267,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    ssl_check : bool, optional</span>
-<span class="sd">        Verify the server's SSL certificate.</span>
+<span class="sd">        Verify the server's TLS certificate.</span>
 <span class="sd">    service : string</span>
 <span class="sd">        One of the available Samples services: "results", "locations", "activities",</span>
 <span class="sd">        "projects", or "organizations". Defaults to "results".</span>
@@ -289,16 +288,12 @@
 <span class="sd">        Call ``get_codes("samplemedia")`` for the valid inputs.</span>
 <span class="sd">        Example: "Water". (Samples API: ``activityMediaName``)</span>
 <span class="sd">    activity_start_date_lower : string, optional</span>
-<span class="sd">        The start date if using a date range. Takes the format YYYY-MM-DD.</span>
-<span class="sd">        The logic is inclusive, i.e. it will also return results that</span>
-<span class="sd">        match the date. If left as None, will pull all data on or before</span>
-<span class="sd">        ``activity_start_date_upper``, if populated.</span>
+<span class="sd">        The start of a date range, as YYYY-MM-DD. Results on this date are</span>
+<span class="sd">        included. If None, the range has no start.</span>
 <span class="sd">        (Samples API: ``activityStartDateLower``)</span>
 <span class="sd">    activity_start_date_upper : string, optional</span>
-<span class="sd">        The end date if using a date range. Takes the format YYYY-MM-DD.</span>
-<span class="sd">        The logic is inclusive, i.e. it will also return results that</span>
-<span class="sd">        match the date. If left as None, will pull all data after</span>
-<span class="sd">        ``activity_start_date_lower`` up to the most recent available results.</span>
+<span class="sd">        The end of a date range, as YYYY-MM-DD. Results on this date are</span>
+<span class="sd">        included. If None, the range runs to the most recent results.</span>
 <span class="sd">        (Samples API: ``activityStartDateUpper``)</span>
 <span class="sd">    activity_type_code : string or iterable of strings, optional</span>
 <span class="sd">        Text code that describes type of field activity performed.</span>
@@ -395,7 +390,7 @@
 <span class="sd">        ``&lt;prefix&gt;Date`` / ``&lt;prefix&gt;Time`` / ``&lt;prefix&gt;TimeZone`` triplet in</span>
 <span class="sd">        the response (e.g. ``Activity_StartDate``, ``Activity_StartTime``,</span>
 <span class="sd">        ``Activity_StartTimeZone``), an additional ``&lt;prefix&gt;DateTime`` column</span>
-<span class="sd">        is appended holding a UTC ``Timestamp`` derived from the three. The</span>
+<span class="sd">        is appended containing a UTC ``Timestamp`` derived from the three. The</span>
 <span class="sd">        original Date/Time/TimeZone columns are left intact; rows whose</span>
 <span class="sd">        timezone abbreviation is not recognized resolve to ``NaT``. Rows are</span>
 <span class="sd">        sorted by ``Activity_StartDateTime`` when present (the API's default</span>
@@ -468,9 +463,8 @@
 <span class="sd">    https://api.waterdata.usgs.gov/samples-data/docs. The service returns one</span>
 <span class="sd">    row per (characteristic group, characteristic, user-supplied characteristic)</span>
 <span class="sd">    combination with result and activity counts and the first / most recent</span>
-<span class="sd">    activity dates — useful for taking inventory of what discrete-sample data</span>
-<span class="sd">    exists at a monitoring location before pulling the underlying observations</span>
-<span class="sd">    with :func:`get_samples`.</span>
+<span class="sd">    activity dates. Use it to check what discrete-sample data a monitoring</span>
+<span class="sd">    location has before requesting the observations with :func:`get_samples`.</span>
 
 <span class="sd">    The summary service is single-site only: it accepts exactly one monitoring</span>
 <span class="sd">    location per request.</span>
@@ -485,7 +479,7 @@
 <span class="sd">        are accepted by the service but return an empty result, so a prefix</span>
 <span class="sd">        is effectively required. (Samples API: ``monitoringLocationIdentifier``)</span>
 <span class="sd">    ssl_check : bool, optional</span>
-<span class="sd">        Verify the server's SSL certificate. Default is True.</span>
+<span class="sd">        Verify the server's TLS certificate. Default is True.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>

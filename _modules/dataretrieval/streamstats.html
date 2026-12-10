@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dataretrieval.streamstats &mdash; dataretrieval 0.1.dev1+g664b7344b documentation</title>
+  <title>dataretrieval.streamstats &mdash; dataretrieval 0.1.dev1+g39ae38f3c documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=380f497f"></script>
+      <script src="../../_static/documentation_options.js?v=917bf09d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -87,7 +87,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">cast</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">httpx2</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataretrieval</span><span class="w"> </span><span class="kn">import</span> <span class="n">configuration</span> <span class="k">as</span> <span class="n">_configuration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataretrieval._querying</span><span class="w"> </span><span class="kn">import</span> <span class="n">_get_with_retry</span>
@@ -114,15 +114,15 @@
 <span class="w">    </span><span class="sd">"""The StreamStats base this call targets: a block's redirect, or its own.</span>
 
 <span class="sd">    Both endpoints below are built on this, so a</span>
-<span class="sd">    ``StreamstatsConfiguration(base_url=...)`` redirects the whole service rather</span>
-<span class="sd">    than one endpoint (ADR 0011).</span>
+<span class="sd">    ``StreamstatsConfiguration(base_url=...)`` redirects the whole service</span>
+<span class="sd">    (ADR 0011).</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_configuration</span><span class="o">.</span><span class="n">base_url</span><span class="p">(</span><span class="n">adapter</span><span class="o">=</span><span class="s2">"streamstats"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">STREAMSTATS_URL</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="download_workspace">
 <a class="viewcode-back" href="../../reference/streamstats.html#dataretrieval.streamstats.download_workspace">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">download_workspace</span><span class="p">(</span><span class="n">workspaceID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Response</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">download_workspace</span><span class="p">(</span><span class="n">workspaceID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Response</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Download a StreamStats workspace.</span>
 
 <span class="sd">    Parameters</span>
@@ -189,7 +189,7 @@
     <span class="n">includefeatures</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">simplify</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"geojson"</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Response</span> <span class="o">|</span> <span class="n">Watershed</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Response</span> <span class="o">|</span> <span class="n">Watershed</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Get a watershed object for a location.</span>
 
 <span class="sd">    **StreamStats documentation:**</span>
@@ -205,7 +205,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    rcode: string</span>
-<span class="sd">        StreamStats 2-3 character code that identifies the Study Area --</span>
+<span class="sd">        StreamStats 2-3 character code that identifies the Study Area:</span>
 <span class="sd">        either a State or a Regional Study.</span>
 <span class="sd">    xlocation: float</span>
 <span class="sd">        X location of the most downstream point of desired study area.</span>
@@ -224,13 +224,13 @@
 <span class="sd">        Whether to simplify the returned result.</span>
 <span class="sd">    format: string, optional</span>
 <span class="sd">        Controls the return type, default is 'geojson'. 'geojson' returns</span>
-<span class="sd">        the raw ``httpx.Response``; 'object' parses the response into a</span>
+<span class="sd">        the raw ``httpx2.Response``; 'object' parses the response into a</span>
 <span class="sd">        :obj:`dataretrieval.streamstats.Watershed`. 'shape' is not</span>
 <span class="sd">        implemented and raises ``NotImplementedError``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    r: ``httpx.Response`` or :obj:`dataretrieval.streamstats.Watershed`</span>
+<span class="sd">    r: ``httpx2.Response`` or :obj:`dataretrieval.streamstats.Watershed`</span>
 <span class="sd">        The raw response when ``format='geojson'`` (the default), or a</span>
 <span class="sd">        custom ``Watershed`` object containing the watershed information</span>
 <span class="sd">        extracted from the StreamStats JSON when ``format='object'``.</span>
@@ -278,7 +278,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Watershed</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parsed StreamStats watershed result.</span>
 
-<span class="sd">    Holds the delineated watershed features, the computed basin</span>
+<span class="sd">    Stores the delineated watershed features, the computed basin</span>
 <span class="sd">    parameters, and the service ``workspaceID`` extracted from a</span>
 <span class="sd">    StreamStats watershed response. Build one from an already-fetched</span>
 <span class="sd">    payload with :meth:`from_streamstats_json`, or construct directly</span>
@@ -305,7 +305,7 @@
 <span class="sd">        Parses the response onto this instance.</span>
 <span class="sd">        """</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span>
-            <span class="s2">"httpx.Response"</span><span class="p">,</span>
+            <span class="s2">"httpx2.Response"</span><span class="p">,</span>
             <span class="n">get_watershed</span><span class="p">(</span><span class="n">rcode</span><span class="p">,</span> <span class="n">xlocation</span><span class="p">,</span> <span class="n">ylocation</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"geojson"</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_populate</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">))</span></div>
@@ -319,8 +319,7 @@
 
 <span class="sd">        No new request is issued. Builds a new instance (via ``__new__``, so</span>
 <span class="sd">        the network-fetching ``__init__`` is bypassed) and populates it; each</span>
-<span class="sd">        call returns an independent object rather than mutating shared class</span>
-<span class="sd">        state.</span>
+<span class="sd">        call returns an independent object.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_populate</span><span class="p">(</span><span class="n">streamstats_json</span><span class="p">)</span>
@@ -348,8 +347,7 @@
 <span class="sd">    No fan-out settings: a StreamStats query is served by a single</span>
 <span class="sd">    request.</span>
 
-<span class="sd">    Declared here rather than in :mod:`dataretrieval.configuration`</span>
-<span class="sd">    (ADR 0011).</span>
+<span class="sd">    Declared here, in the module that reads it (ADR 0011).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -359,9 +357,9 @@
 <span class="sd">        Seconds a call may go without receiving any data before retrying</span>
 <span class="sd">        stops.</span>
 <span class="sd">    base_url : str, optional</span>
-<span class="sd">        Services base to send StreamStats requests to, instead of its own</span>
-<span class="sd">        (``STREAMSTATS_URL``). Both endpoints are built on it. Code only:</span>
-<span class="sd">        the file and the environment refuse it.</span>
+<span class="sd">        Services base to send StreamStats requests to, replacing</span>
+<span class="sd">        ``STREAMSTATS_URL``. Both endpoints are built on it. Code only:</span>
+<span class="sd">        the file and the environment reject it.</span>
 <span class="sd">    """</span>
 
     <span class="n">adapter</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"streamstats"</span></div>

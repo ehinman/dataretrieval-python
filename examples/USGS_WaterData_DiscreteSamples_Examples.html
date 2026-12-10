@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Discrete water-quality samples: get_samples &mdash; dataretrieval 0.1.dev1+g664b7344b documentation</title>
+  <title>Discrete water-quality samples: get_samples &mdash; dataretrieval 0.1.dev1+g39ae38f3c documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=380f497f"></script>
+      <script src="../_static/documentation_options.js?v=917bf09d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -71,7 +71,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#simple-uses-of-the-dataretrieval-package">Simple uses of the <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#example-notebooks-from-hydroshare">Example Notebooks from Hydroshare</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#using-dataretrieval-to-obtain-nation-trends-in-peak-annual-streamflow">Using <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> to obtain nation trends in peak annual streamflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#using-dataretrieval-to-obtain-national-trends-in-peak-annual-streamflow">Using <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> to obtain national trends in peak annual streamflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#duplicating-the-r-dataretrieval-vignettes-functionality">Duplicating the R <code class="docutils literal notranslate"><span class="pre">dataRetrieval</span></code> vignettes functionality</a></li>
 </ul>
 </li>
@@ -108,11 +108,11 @@
              
   <section id="Discrete-water-quality-samples:-get_samples">
 <h1>Discrete water-quality samples: <code class="docutils literal notranslate"><span class="pre">get_samples</span></code><a class="headerlink" href="#Discrete-water-quality-samples:-get_samples" title="Link to this heading"></a></h1>
-<p>As USGS retires the legacy NWIS discrete water-quality services, the new <em>Water Data for the Nation</em> samples service takes their place. In Python it is exposed through three functions in <code class="docutils literal notranslate"><span class="pre">dataretrieval.waterdata</span></code>:</p>
+<p>As USGS retires the legacy NWIS discrete water-quality services, the new <em>Water Data for the Nation</em> samples service takes their place. In Python, three functions in <code class="docutils literal notranslate"><span class="pre">dataretrieval.waterdata</span></code> expose it:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">get_samples</span></code> — retrieve discrete water-quality results (or, with <code class="docutils literal notranslate"><span class="pre">service=</span></code>, the matching locations, activities, projects, or organizations).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_samples_summary</span></code> — summarize what data a single site has.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_codes</span></code> — list the allowable values for the categorical query arguments.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_samples</span></code>: retrieve discrete water-quality results (or, with <code class="docutils literal notranslate"><span class="pre">service=</span></code>, the matching locations, activities, projects, or organizations).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_samples_summary</span></code>: summarize what data a single site has.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_codes</span></code>: list the allowable values for the categorical query arguments.</p></li>
 </ul>
 <p>We’ll cover retrieving data from a known site, using geographic filters, and discovering what data are available. The interactive web UI is at <a class="reference external" href="https://waterdata.usgs.gov/download-samples/">https://waterdata.usgs.gov/download-samples/</a> and the API docs are at <a class="reference external" href="https://api.waterdata.usgs.gov/samples-data/docs">https://api.waterdata.usgs.gov/samples-data/docs</a>.</p>
 <blockquote>
@@ -147,7 +147,7 @@
 </div>
 <section id="Retrieving-data-from-a-known-site">
 <h2>Retrieving data from a known site<a class="headerlink" href="#Retrieving-data-from-a-known-site" title="Link to this heading"></a></h2>
-<p>Given a USGS site, <code class="docutils literal notranslate"><span class="pre">get_samples_summary</span></code> reports what discrete-sample data are available there — one row per (characteristic group, characteristic, user-supplied characteristic) with result and activity counts.</p>
+<p>Given a USGS site, <code class="docutils literal notranslate"><span class="pre">get_samples_summary</span></code> reports what discrete-sample data are available there: one row per (characteristic group, characteristic, user-supplied characteristic) with result and activity counts.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
@@ -163,7 +163,7 @@
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/3713017147.py:2: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/3713017147.py:2: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   data_at_site, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=site)
 </pre></div></div>
 </div>
@@ -218,10 +218,10 @@
       <td>Physical</td>
       <td>Height, gage</td>
       <td>Gage height, above datum</td>
-      <td>2458</td>
-      <td>1229</td>
+      <td>2462</td>
+      <td>1231</td>
       <td>2013-10-23</td>
-      <td>2026-11-04</td>
+      <td>2026-11-25</td>
     </tr>
     <tr>
       <th>75</th>
@@ -315,7 +315,7 @@
 </table>
 </div></div>
 </div>
-<p>Note the <code class="docutils literal notranslate"><span class="pre">characteristicUserSupplied</span></code> column: asking for a bare characteristic like <em>Phosphorus</em> would return both filtered and unfiltered values mixed together. <code class="docutils literal notranslate"><span class="pre">characteristicUserSupplied</span></code> is a very specific descriptor (similar to a long-form USGS parameter code) that lets you isolate exactly the constituent you want. To pull the underlying data, use <code class="docutils literal notranslate"><span class="pre">get_samples</span></code>:</p>
+<p>Note the <code class="docutils literal notranslate"><span class="pre">characteristicUserSupplied</span></code> column: asking for a bare characteristic like <em>Phosphorus</em> would return both filtered and unfiltered values mixed together. <code class="docutils literal notranslate"><span class="pre">characteristicUserSupplied</span></code> is a specific descriptor (similar to a long-form USGS parameter code) that lets you isolate the constituent you want. To pull the underlying data, use <code class="docutils literal notranslate"><span class="pre">get_samples</span></code>:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
@@ -334,9 +334,9 @@
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/198475073.py:2: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/198475073.py:2: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   phos_data, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/198475073.py:2: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/198475073.py:2: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   phos_data, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -348,7 +348,7 @@
 default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </pre></div></div>
 </div>
-<p>The default profile (<code class="docutils literal notranslate"><span class="pre">fullphyschem</span></code>, the “Full physical chemical” profile) is comprehensive, hence the very wide table. For plotting we usually only need a few columns, so ask for the <code class="docutils literal notranslate"><span class="pre">narrow</span></code> profile instead:</p>
+<p>The default profile (<code class="docutils literal notranslate"><span class="pre">fullphyschem</span></code>, the “Full physical chemical” profile) is comprehensive, hence the wide table. For plotting we usually only need a few columns, so ask for the <code class="docutils literal notranslate"><span class="pre">narrow</span></code> profile instead:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -368,9 +368,9 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/784441668.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/784441668.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   phos_narrow, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/784441668.py:1: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/784441668.py:1: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   phos_narrow, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -471,7 +471,7 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </section>
 <section id="Return-data-types">
 <h2>Return data types<a class="headerlink" href="#Return-data-types" title="Link to this heading"></a></h2>
-<p>Two arguments control what comes back: <code class="docutils literal notranslate"><span class="pre">service</span></code> defines the <em>kind</em> of data and <code class="docutils literal notranslate"><span class="pre">profile</span></code> defines which columns of that kind are returned. The valid combinations are published in <code class="docutils literal notranslate"><span class="pre">PROFILE_LOOKUP</span></code>:</p>
+<p>Two arguments control what comes back: <code class="docutils literal notranslate"><span class="pre">service</span></code> defines the <em>kind</em> of data and <code class="docutils literal notranslate"><span class="pre">profile</span></code> defines which columns of that kind are returned. <code class="docutils literal notranslate"><span class="pre">PROFILE_LOOKUP</span></code> lists the valid combinations:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
@@ -503,7 +503,7 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </section>
 <section id="Geographic-filters">
 <h2>Geographic filters<a class="headerlink" href="#Geographic-filters" title="Link to this heading"></a></h2>
-<p>Often you don’t know a site number but you do have an area of interest. Below we keep the queries lightweight by setting <code class="docutils literal notranslate"><span class="pre">service=&quot;locations&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">profile=&quot;site&quot;</span></code> (so we get <em>where</em> data exists, not the result values themselves) and filter on our phosphorus characteristic.</p>
+<p>Often you don’t know a site number but you do have an area of interest. Below we keep the queries lightweight by setting <code class="docutils literal notranslate"><span class="pre">service=&quot;locations&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">profile=&quot;site&quot;</span></code> (which returns the locations that have data and omits the result values) and filter on our phosphorus characteristic.</p>
 <section id="Bounding-box">
 <h3>Bounding box<a class="headerlink" href="#Bounding-box" title="Link to this heading"></a></h3>
 <p>A bounding box is <code class="docutils literal notranslate"><span class="pre">[west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north]</span></code> (longitudes then latitudes):</p>
@@ -527,9 +527,9 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/4134191907.py:2: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/4134191907.py:2: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   bbox_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/4134191907.py:2: DeprecationWarning: The &#39;boundingBox&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;bbox&#39; instead.
+/tmp/ipykernel_4882/4134191907.py:2: DeprecationWarning: The &#39;boundingBox&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;bbox&#39; instead.
   bbox_sites, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -563,9 +563,9 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/3301780226.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/3301780226.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   huc_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/3301780226.py:1: DeprecationWarning: The &#39;hydrologicUnit&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;hydrologic_unit&#39; instead.
+/tmp/ipykernel_4882/3301780226.py:1: DeprecationWarning: The &#39;hydrologicUnit&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;hydrologic_unit&#39; instead.
   huc_sites, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -601,13 +601,13 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/937496630.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/937496630.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   point_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/937496630.py:1: DeprecationWarning: The &#39;pointLocationLatitude&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;point_location_latitude&#39; instead.
+/tmp/ipykernel_4882/937496630.py:1: DeprecationWarning: The &#39;pointLocationLatitude&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;point_location_latitude&#39; instead.
   point_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/937496630.py:1: DeprecationWarning: The &#39;pointLocationLongitude&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;point_location_longitude&#39; instead.
+/tmp/ipykernel_4882/937496630.py:1: DeprecationWarning: The &#39;pointLocationLongitude&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;point_location_longitude&#39; instead.
   point_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/937496630.py:1: DeprecationWarning: The &#39;pointLocationWithinMiles&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;point_location_within_miles&#39; instead.
+/tmp/ipykernel_4882/937496630.py:1: DeprecationWarning: The &#39;pointLocationWithinMiles&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;point_location_within_miles&#39; instead.
   point_sites, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -645,9 +645,9 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/1942246246.py:5: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/1942246246.py:5: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   county_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/1942246246.py:5: DeprecationWarning: The &#39;countyFips&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;county_code&#39; instead.
+/tmp/ipykernel_4882/1942246246.py:5: DeprecationWarning: The &#39;countyFips&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;county_code&#39; instead.
   county_sites, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -661,7 +661,7 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </section>
 <section id="State-FIPS">
 <h3>State FIPS<a class="headerlink" href="#State-FIPS" title="Link to this heading"></a></h3>
-<p>State FIPS codes take the form <code class="docutils literal notranslate"><span class="pre">US:SS</span></code>. A whole-state query can return a lot of sites, so here we also constrain the activity start date to October–November 2024 (see <em>Additional query parameters</em> below):</p>
+<p>State FIPS codes take the form <code class="docutils literal notranslate"><span class="pre">US:SS</span></code>. A whole-state query can return a lot of sites, so here we also constrain the activity start date to October through November 2024 (see <em>Additional query parameters</em> below):</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
@@ -684,13 +684,13 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/2071568402.py:2: DeprecationWarning: The &#39;activityStartDateLower&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;activity_start_date_lower&#39; instead.
+/tmp/ipykernel_4882/2071568402.py:2: DeprecationWarning: The &#39;activityStartDateLower&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;activity_start_date_lower&#39; instead.
   state_sites_recent, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/2071568402.py:2: DeprecationWarning: The &#39;activityStartDateUpper&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;activity_start_date_upper&#39; instead.
+/tmp/ipykernel_4882/2071568402.py:2: DeprecationWarning: The &#39;activityStartDateUpper&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;activity_start_date_upper&#39; instead.
   state_sites_recent, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/2071568402.py:2: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/2071568402.py:2: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   state_sites_recent, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/2071568402.py:2: DeprecationWarning: The &#39;stateFips&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;state_code&#39; instead.
+/tmp/ipykernel_4882/2071568402.py:2: DeprecationWarning: The &#39;stateFips&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;state_code&#39; instead.
   state_sites_recent, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -705,7 +705,7 @@ default (&#39;fullphyschem&#39;) profile -&gt; 187 columns
 </section>
 <section id="Additional-query-parameters">
 <h2>Additional query parameters<a class="headerlink" href="#Additional-query-parameters" title="Link to this heading"></a></h2>
-<p>Several parameters narrow the results further. The allowable values for the categorical ones come from <code class="docutils literal notranslate"><span class="pre">get_codes</span></code>, which — like the other <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> functions — returns a <code class="docutils literal notranslate"><span class="pre">(DataFrame,</span> <span class="pre">metadata)</span></code> tuple; we unpack it and keep the DataFrame.</p>
+<p>Several parameters narrow the results further. The allowable values for the categorical ones come from <code class="docutils literal notranslate"><span class="pre">get_codes</span></code>, which, like the other <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> functions, returns a <code class="docutils literal notranslate"><span class="pre">(DataFrame,</span> <span class="pre">metadata)</span></code> tuple; we unpack it and keep the DataFrame.</p>
 <section id="siteTypeCode-/-siteTypeName">
 <h3><code class="docutils literal notranslate"><span class="pre">siteTypeCode</span></code> / <code class="docutils literal notranslate"><span class="pre">siteTypeName</span></code><a class="headerlink" href="#siteTypeCode-/-siteTypeName" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
@@ -891,7 +891,7 @@ example USGS parameter codes:
 </section>
 <section id="characteristicUserSupplied">
 <h3><code class="docutils literal notranslate"><span class="pre">characteristicUserSupplied</span></code><a class="headerlink" href="#characteristicUserSupplied" title="Link to this heading"></a></h3>
-<p>The USGS “observed property” — the detailed descriptor that replaces the old parameter name / pcode for discrete data, and the value we filtered on above:</p>
+<p>The USGS “observed property” is the detailed descriptor that replaces the old parameter name / pcode for discrete data. It is the value we filtered on above:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
@@ -914,12 +914,12 @@ example USGS parameter codes:
  &#39;1,1,1-Trichloro-2-propanone, water, filtered, recoverable&#39;]
 </pre></div></div>
 </div>
-<p>Other filters worth knowing about: <code class="docutils literal notranslate"><span class="pre">projectIdentifier</span></code> (needs prior project info), <code class="docutils literal notranslate"><span class="pre">recordIdentifierUserSupplied</span></code> (needs the supplier’s record id), and <code class="docutils literal notranslate"><span class="pre">activityStartDateLower</span></code> / <code class="docutils literal notranslate"><span class="pre">activityStartDateUpper</span></code> for date ranges (used above).</p>
+<p>Other filters: <code class="docutils literal notranslate"><span class="pre">projectIdentifier</span></code> (needs prior project info), <code class="docutils literal notranslate"><span class="pre">recordIdentifierUserSupplied</span></code> (needs the supplier’s record id), and <code class="docutils literal notranslate"><span class="pre">activityStartDateLower</span></code> / <code class="docutils literal notranslate"><span class="pre">activityStartDateUpper</span></code> for date ranges (used above).</p>
 </section>
 </section>
 <section id="Data-discovery">
 <h2>Data discovery<a class="headerlink" href="#Data-discovery" title="Link to this heading"></a></h2>
-<p>Combining a geographic filter with site-type and characteristic filters lets you zero in on candidate sites. For example, lakes in Dane County, WI that measured our phosphorus characteristic:</p>
+<p>Combining a geographic filter with site-type and characteristic filters lets you find candidate sites. For example, lakes in Dane County, WI that measured our phosphorus characteristic:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
@@ -940,11 +940,11 @@ example USGS parameter codes:
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/3513897362.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
+/tmp/ipykernel_4882/3513897362.py:1: DeprecationWarning: The &#39;characteristicUserSupplied&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;characteristic_user_supplied&#39; instead.
   county_lake_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/3513897362.py:1: DeprecationWarning: The &#39;countyFips&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;county_code&#39; instead.
+/tmp/ipykernel_4882/3513897362.py:1: DeprecationWarning: The &#39;countyFips&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;county_code&#39; instead.
   county_lake_sites, _ = waterdata.get_samples(
-/tmp/ipykernel_4210/3513897362.py:1: DeprecationWarning: The &#39;siteTypeName&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;site_type_name&#39; instead.
+/tmp/ipykernel_4882/3513897362.py:1: DeprecationWarning: The &#39;siteTypeName&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;site_type_name&#39; instead.
   county_lake_sites, _ = waterdata.get_samples(
 </pre></div></div>
 </div>
@@ -956,7 +956,7 @@ example USGS parameter codes:
 18 lake sites measuring phosphorus in Dane County, WI
 </pre></div></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">get_samples_summary</span></code> accepts one site at a time, so we loop over the candidate sites to tally how much phosphorus data each has — useful for deciding which sites to actually pull results from.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_samples_summary</span></code> accepts one site at a time, so we loop over the candidate sites to tally how much phosphorus data each has.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
@@ -984,41 +984,41 @@ example USGS parameter codes:
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
-/tmp/ipykernel_4210/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
+/tmp/ipykernel_4882/2100374856.py:3: DeprecationWarning: The &#39;monitoringLocationIdentifier&#39; argument is deprecated and will be removed from `dataretrieval` in a future release; use &#39;monitoring_location_id&#39; instead.
   avail, _ = waterdata.get_samples_summary(monitoringLocationIdentifier=loc_id)
 </pre></div></div>
 </div>
@@ -1201,7 +1201,7 @@ example USGS parameter codes:
 </table>
 </div></div>
 </div>
-<p>This summary helps narrow down which sites to request data from — whether you need sites with recent data, lots of data, or just any measurement at all.</p>
+<p>This summary helps narrow down which sites to request data from, whether you need sites with recent data, lots of data, or at least one measurement.</p>
 </section>
 <section id="More-help">
 <h2>More help<a class="headerlink" href="#More-help" title="Link to this heading"></a></h2>

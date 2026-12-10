@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USGS dataretrieval Python Package Statistics Examples &mdash; dataretrieval 0.1.dev1+g664b7344b documentation</title>
+  <title>USGS dataretrieval Python Package Statistics Examples &mdash; dataretrieval 0.1.dev1+g39ae38f3c documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=380f497f"></script>
+      <script src="../_static/documentation_options.js?v=917bf09d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -75,7 +75,7 @@
 <li class="toctree-l3"><a class="reference internal" href="USGS_NWDC_WaterUse_Examples.html">USGS dataretrieval Python Package Water-Use Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#using-dataretrieval-to-obtain-nation-trends-in-peak-annual-streamflow">Using <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> to obtain nation trends in peak annual streamflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#using-dataretrieval-to-obtain-national-trends-in-peak-annual-streamflow">Using <code class="docutils literal notranslate"><span class="pre">dataretrieval</span></code> to obtain national trends in peak annual streamflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#duplicating-the-r-dataretrieval-vignettes-functionality">Duplicating the R <code class="docutils literal notranslate"><span class="pre">dataRetrieval</span></code> vignettes functionality</a></li>
 </ul>
 </li>
@@ -115,8 +115,8 @@
 <p>This notebook provides examples of using the Python dataretrieval package to retrieve summary statistics for observed variables at a United States Geological Survey (USGS) monitoring location using the <strong>USGS Water Data API</strong> via the <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> module.</p>
 <p>Two statistics functions are demonstrated:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">get_stats_date_range()</span></code> — monthly, calendar-year, and water-year summaries (the “observationIntervals” service).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_stats_por()</span></code> — day-of-year and month-of-year summaries over the full period of record (the “observationNormals” service).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_stats_date_range()</span></code>: monthly, calendar-year, and water-year summaries (the “observationIntervals” service).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_stats_por()</span></code>: day-of-year and month-of-year summaries over the full period of record (the “observationNormals” service).</p></li>
 </ul>
 <section id="Install-the-Package">
 <h2>Install the Package<a class="headerlink" href="#Install-the-Package" title="Link to this heading"></a></h2>
@@ -134,18 +134,18 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g664b7344b)
-Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (0.29.0)
-Requirement already satisfied: pandas&lt;4.0.0,&gt;=2.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.2)
+Requirement already satisfied: dataretrieval in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (0.1.dev1+g39ae38f3c)
+Requirement already satisfied: httpx2 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (2.18.1)
+Requirement already satisfied: pandas&lt;4.0.0,&gt;=3.0.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (3.1.2)
 Requirement already satisfied: anyio&gt;=4.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from dataretrieval) (4.16.0)
-Requirement already satisfied: numpy&gt;=2.0.2 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2.5.5)
-Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (4.0.0)
+Requirement already satisfied: numpy&gt;=2.0.2 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=3.0.0-&gt;dataretrieval) (2.5.5)
+Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from pandas&lt;4.0.0,&gt;=3.0.0-&gt;dataretrieval) (4.0.0)
 Requirement already satisfied: idna&gt;=2.8 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (3.21)
 Requirement already satisfied: typing_extensions&gt;=4.16.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from anyio&gt;=4.0-&gt;dataretrieval) (4.16.0)
-Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=2.0.0-&gt;dataretrieval) (2026.6)
-Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (2026.11.20)
-Requirement already satisfied: httpcore==1.* in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx-&gt;dataretrieval) (1.0.9)
-Requirement already satisfied: h11&gt;=0.16 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpcore==1.*-&gt;httpx-&gt;dataretrieval) (0.16.0)
+Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=3.0.0-&gt;dataretrieval) (2026.6)
+Requirement already satisfied: httpcore2==2.18.1 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx2-&gt;dataretrieval) (2.18.1)
+Requirement already satisfied: truststore&gt;=0.10 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx2-&gt;dataretrieval) (0.10.5)
+Requirement already satisfied: h11&gt;=0.16 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpcore2==2.18.1-&gt;httpx2-&gt;dataretrieval) (0.16.0)
 </pre></div></div>
 </div>
 <p>Load the package so you can use it along with other packages used in this notebook.</p>
@@ -167,7 +167,7 @@ Requirement already satisfied: h11&gt;=0.16 in /opt/hostedtoolcache/Python/3.13.
 <ul class="simple">
 <li><p><strong>monitoring_location_id</strong> (string or list of strings): USGS monitoring location id(s), formed as the agency code and site number joined by a hyphen (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;USGS-02319394&quot;</span></code>).</p></li>
 <li><p><strong>parameter_code</strong> (string or list of strings): 5-digit USGS parameter code(s), e.g. <code class="docutils literal notranslate"><span class="pre">&quot;00060&quot;</span></code> (discharge).</p></li>
-<li><p><strong>computation_type</strong> (string or list of strings): the statistic(s) to compute — one or more of <code class="docutils literal notranslate"><span class="pre">arithmetic_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">maximum</span></code>, <code class="docutils literal notranslate"><span class="pre">median</span></code>, <code class="docutils literal notranslate"><span class="pre">minimum</span></code>, <code class="docutils literal notranslate"><span class="pre">percentile</span></code>.</p></li>
+<li><p><strong>computation_type</strong> (string or list of strings): the statistic(s) to compute, one or more of <code class="docutils literal notranslate"><span class="pre">arithmetic_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">maximum</span></code>, <code class="docutils literal notranslate"><span class="pre">median</span></code>, <code class="docutils literal notranslate"><span class="pre">minimum</span></code>, <code class="docutils literal notranslate"><span class="pre">percentile</span></code>.</p></li>
 <li><p><strong>start_date</strong> / <strong>end_date</strong> (string): optionally bound the period summarized, in <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code> format.</p></li>
 </ul>
 <section id="Example-1:-Get-monthly-and-annual-mean-discharge-for-a-single-monitoring-location">
@@ -211,7 +211,7 @@ Retrieved 344 statistic values.
 </section>
 <section id="Interpreting-the-Result">
 <h2>Interpreting the Result<a class="headerlink" href="#Interpreting-the-Result" title="Link to this heading"></a></h2>
-<p>Each <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> function returns a tuple of a pandas data frame and a metadata object. The data frame holds the computed statistics; each row is one interval, identified by the <code class="docutils literal notranslate"><span class="pre">interval_type</span></code> column (<code class="docutils literal notranslate"><span class="pre">month</span></code>, <code class="docutils literal notranslate"><span class="pre">calendar_year</span></code>, or <code class="docutils literal notranslate"><span class="pre">water_year</span></code>), with the computed statistic in the <code class="docutils literal notranslate"><span class="pre">value</span></code> column.</p>
+<p>Each <code class="docutils literal notranslate"><span class="pre">waterdata</span></code> function returns a tuple of a pandas data frame and a metadata object. The data frame contains the computed statistics; each row is one interval, identified by the <code class="docutils literal notranslate"><span class="pre">interval_type</span></code> column (<code class="docutils literal notranslate"><span class="pre">month</span></code>, <code class="docutils literal notranslate"><span class="pre">calendar_year</span></code>, or <code class="docutils literal notranslate"><span class="pre">water_year</span></code>), with the computed statistic in the <code class="docutils literal notranslate"><span class="pre">value</span></code> column.</p>
 <p>Once you’ve got the data frame, there are several useful things you can do to explore the data.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
@@ -582,7 +582,7 @@ dtype: object
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># select the annual (calendar-year) means into a plain DataFrame for plotting.</span>
-<span class="c1"># The statistics services return a GeoDataFrame carrying a site-point geometry,</span>
+<span class="c1"># The statistics services return a GeoDataFrame with a site-point geometry,</span>
 <span class="c1"># and report numeric values as strings, so we coerce ``value`` to float.</span>
 <span class="n">annual</span> <span class="o">=</span> <span class="n">x1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
     <span class="n">x1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"interval_type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"calendar_year"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"start_date"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
@@ -614,7 +614,7 @@ Text(0, 0.5, &#39;Annual mean discharge (cfs)&#39;)
 <img alt="../_images/examples_USGS_WaterData_Statistics_Examples_13_1.png" src="../_images/examples_USGS_WaterData_Statistics_Examples_13_1.png" />
 </div>
 </div>
-<p>The other part of the result is a metadata object describing the query that was executed. For example, you can access the URL that was assembled to retrieve the requested data from the USGS Water Data API.</p>
+<p>The other part of the result is a metadata object describing the query. For example, you can access the URL used to retrieve the requested data from the USGS Water Data API.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
@@ -636,7 +636,7 @@ The query URL used to retrieve the data was: https://api.waterdata.usgs.gov/stat
 <h2>Additional Examples<a class="headerlink" href="#Additional-Examples" title="Link to this heading"></a></h2>
 <section id="Example-2:-Get-monthly-and-annual-mean-statistics-for-two-monitoring-locations">
 <h3>Example 2: Get monthly and annual mean statistics for two monitoring locations<a class="headerlink" href="#Example-2:-Get-monthly-and-annual-mean-statistics-for-two-monitoring-locations" title="Link to this heading"></a></h3>
-<p>Multiple monitoring locations and parameter codes can be requested at once; only the data that are available are returned.</p>
+<p>You can request multiple monitoring locations and parameter codes at once; the service returns only the data that are available.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
